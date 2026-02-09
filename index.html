@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad's Chatbot</title>
+<style>
+/* ===== Base Styles ===== */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  transition: background 0.3s;
+}
+
+.chat-container {
+  background: #fff;
+  width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+.chat-header {
+  background: linear-gradient(90deg, #ff5f6d, #ffc371);
+  color: white;
+  padding: 18px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  position: relative;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+.settings-toggle, .new-chat-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: white;
+}
+
+.settings-toggle { right: 50px; }
+.new-chat-toggle { right: 15px; }
+
+.chat-box {
+  padding: 15px;
+  flex: 1;
+  overflow-y: auto;
+  height: 500px;
+  background: #f9f9f9;
+  transition: background 0.3s;
+}
+
+.message {
+  margin: 10px 0;
+  padding: 12px 18px;
+  border-radius: 25px;
+  max-width: 75%;
+  clear: both;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  transition: background 0.3s, color 0.3s;
+}
+
+.user-msg {
+  background: #8ee4af;
+  color: #fff;
+  align-self: flex-end;
+  float: right;
+}
+
+.bot-msg {
+  background: #ffe156;
+  color: #333;
+  align-self: flex-start;
+  float: left;
+}
+
+.timestamp {
+  font-size: 9px;
+  color: #555;
+  margin-top: 3px;
+  text-align: right;
+}
+
+/* ===== Dark Mode ===== */
+#dark-mode-toggle:checked ~ .chat-container {
+  background: #1e1e1e;
+  color: #fff;
+}
+
+#dark-mode-toggle:checked ~ .chat-container .chat-box {
+  background: #2a2a2a;
+}
+
+#dark-mode-toggle:checked ~ .chat-container .message.user-msg {
+  background: #1abc9c;
+  color: white;
+}
+
+#dark-mode-toggle:checked ~ .chat-container .message.bot-msg {
+  background: #e67e22;
+  color: white;
+}
+
+#dark-mode-toggle {
+  display: none;
+}
+
+/* ===== New Chat Toggle ===== */
+#new-chat-toggle:not(:checked) ~ .chat-container .chat-box .history {
+  display: block;
+}
+
+#new-chat-toggle:checked ~ .chat-container .chat-box .history {
+  display: none;
+}
+
+#new-chat-toggle {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- Dark Mode & New Chat Toggle Inputs -->
+<input type="checkbox" id="dark-mode-toggle">
+<input type="checkbox" id="new-chat-toggle">
+
+<div class="chat-container">
+  <div class="chat-header">
+    Muhammad's Chatbot 🤖
+    <label for="dark-mode-toggle" class="settings-toggle" title="Dark Mode">🌓</label>
+    <label for="new-chat-toggle" class="new-chat-toggle" title="New Chat">🔄</label>
+  </div>
+
+  <div class="chat-box">
+    <!-- Chat History -->
+    <div class="history">
+      <div class="message bot-msg">
+        Hello! I'm Muhammad's Chatbot, your friendly assistant! 😄
+        <div class="timestamp">2026-02-09 10:00</div>
+      </div>
+      <div class="message user-msg">
+        Hi Muhammad's Chatbot!
+        <div class="timestamp">2026-02-09 10:01</div>
+      </div>
+      <div class="message bot-msg">
+        Hi there! How are you today?
+        <div class="timestamp">2026-02-09 10:02</div>
+      </div>
+      <div class="message user-msg">
+        I'm good, thanks. What about you?
+        <div class="timestamp">2026-02-09 10:03</div>
+      </div>
+      <div class="message bot-msg">
+        I'm feeling great! Ready to chat with you. 😄
+        <div class="timestamp">2026-02-09 10:04</div>
+      </div>
+    </div>
+
+    <!-- New Chat Placeholder -->
+    <div class="new-chat">
+      <div class="message bot-msg">
+        Hello! I'm Muhammad's Chatbot, your friendly assistant! 😄
+        <div class="timestamp">New Chat Started</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
